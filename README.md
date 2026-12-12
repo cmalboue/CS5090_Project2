@@ -1,6 +1,6 @@
 # CS590 Project 2: Phantom Bugs in Local Code-Review LLMs
 
-This repository contains the scripts, dataset files, experiment outputs, and figures for evaluating how often locally run open-weight LLMs flag non-existent ("phantom") bugs on functionally clean Python code alongside real bug detection.
+This repository contains the scripts, dataset files, experiment outputs, and figures for evaluating how often locally run LLMs flag non-existent ("phantom") bugs on functionally clean Python code alongside real bug detection.
 
 Models evaluated:
 - LLaMA 3.2 (3B-Instruct)
@@ -22,6 +22,20 @@ Dataset and runs:
 ## Setup
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+## Hugging Face Account & Model Access (Including Meta LLaMA)
+Models are downloaded automatically from Hugging Face Hub on first run and cached locally (note that requirements.txt installs Python libraries, not the models).
+
+1. Create a Hugging Face account:
+   - Go to https://huggingface.co/join and sign up (using email, Google, or GitHub), then confirm your email address.
+2. Accept Meta's terms for LLaMA 3.2 3B-Instruct:
+   - While signed in to Hugging Face, open https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct.
+   - Fill out the access request form, agree to Meta's license/terms of use, and submit.
+   - Wait for access approval before running the LLaMA model (approval can be quick or take longer depending on review).
+3. Create a token and log in locally:
+   - Go to https://huggingface.co/settings/tokens, create a Read token, and copy it.
+   - Run the login command in your virtual environment and paste your token when prompted:
+     .\.venv\Scripts\hf.exe auth login
 
 ## Data and Data Processing
 1. Clean set (50 functions): Sampled from evalplus/humanevalplus canonical solutions (seed=112) that pass EvalPlus test suites, disjoint from the buggy task IDs.
