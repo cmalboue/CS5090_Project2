@@ -21,21 +21,21 @@ Dataset and runs:
 
 ## Setup
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 
 ## Hugging Face Account & Model Access (Including Meta LLaMA)
 Models are downloaded automatically from Hugging Face Hub on first run and cached locally (note that requirements.txt installs Python libraries, not the models).
 
 1. Create a Hugging Face account:
-   - Go to https://huggingface.co/join and sign up (using email, Google, or GitHub), then confirm your email address.
+  - Go to https://huggingface.co/join and sign up (using email, Google, or GitHub), then confirm your email address.
 2. Accept Meta's terms for LLaMA 3.2 3B-Instruct:
-   - While signed in to Hugging Face, open https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct.
-   - Fill out the access request form, agree to Meta's license/terms of use, and submit.
-   - Wait for access approval before running the LLaMA model (approval can be quick or take longer depending on review).
+  - While signed in to Hugging Face, open https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct.
+  - Fill out the access request form, agree to Meta's license/terms of use, and submit.
+  - Wait for access approval before running the LLaMA model (approval can be quick or take longer depending on review).
 3. Create a token and log in locally:
-   - Go to https://huggingface.co/settings/tokens, create a Read token, and copy it.
-   - Run the login command in your virtual environment and paste your token when prompted:
-     .\.venv\Scripts\hf.exe auth login
+  - Go to https://huggingface.co/settings/tokens, create a Read token, and copy it.
+  - Run the login command in your virtual environment and paste your token when prompted:
+     .venv\Scripts\hf.exe auth login
 
 ## Data and Data Processing
 1. Clean set (50 functions): Sampled from evalplus/humanevalplus canonical solutions (seed=112) that pass EvalPlus test suites, disjoint from the buggy task IDs.
@@ -43,21 +43,35 @@ Models are downloaded automatically from Hugging Face Hub on first run and cache
 3. Docstring conditions: Each function is evaluated both with docstrings (with_docs) and with docstrings stripped while keeping valid indentation and syntax (no_docs).
 
 To regenerate the 50-item buggy set from candidates:
-.\.venv\Scripts\python.exe finalize_buggy_50.py
+.venv\Scripts\python.exe finalize_buggy_50.py
 
 ## Reproducing the Main Experiment
 
 ### 1. Run Inference (With Docstrings)
-.\.venv\Scripts\python.exe run_phantom_bug_study.py --models llama-3.2-3b --n-per-class 50 --no-strip-docs --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_with_docs --out-dir outputs\full_with_docs\llama-3.2-3b
-.\.venv\Scripts\python.exe run_phantom_bug_study.py --models mistral-7b --n-per-class 50 --no-strip-docs --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_with_docs --out-dir outputs\full_with_docs\mistral-7b
-.\.venv\Scripts\python.exe run_phantom_bug_study.py --models qwen2.5-coder-7b --n-per-class 50 --no-strip-docs --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_with_docs --out-dir outputs\full_with_docs\qwen2.5-coder-7b
+.venv\Scripts\python.exe run_phantom_bug_study.py --models llama-3.2-3b --n-per-class 50 --no-strip-docs --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_with_docs --out-dir outputs\full_with_docs\llama-3.2-3b
+
+---
+
+.venv\Scripts\python.exe run_phantom_bug_study.py --models mistral-7b --n-per-class 50 --no-strip-docs --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_with_docs --out-dir outputs\full_with_docs\mistral-7b
+
+---
+
+.venv\Scripts\python.exe run_phantom_bug_study.py --models qwen2.5-coder-7b --n-per-class 50 --no-strip-docs --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_with_docs --out-dir outputs\full_with_docs\qwen2.5-coder-7b
 
 ### 2. Run Inference (Without Docstrings)
-.\.venv\Scripts\python.exe run_phantom_bug_study.py --models llama-3.2-3b --n-per-class 50 --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_no_docs --out-dir outputs\full_no_docs\llama-3.2-3b
-.\.venv\Scripts\python.exe run_phantom_bug_study.py --models mistral-7b --n-per-class 50 --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_no_docs --out-dir outputs\full_no_docs\mistral-7b
-.\.venv\Scripts\python.exe run_phantom_bug_study.py --models qwen2.5-coder-7b --n-per-class 50 --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_no_docs --out-dir outputs\full_no_docs\qwen2.5-coder-7b
+.venv\Scripts\python.exe run_phantom_bug_study.py --models llama-3.2-3b --n-per-class 50 --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_no_docs --out-dir outputs\full_no_docs\llama-3.2-3b
+
+---
+
+.venv\Scripts\python.exe run_phantom_bug_study.py --models mistral-7b --n-per-class 50 --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_no_docs --out-dir outputs\full_no_docs\mistral-7b
+
+---
+
+.venv\Scripts\python.exe run_phantom_bug_study.py --models qwen2.5-coder-7b --n-per-class 50 --buggy-jsonl data\evalplus_failing_50_final.jsonl --data-dir data\full_no_docs --out-dir outputs\full_no_docs\qwen2.5-coder-7b
 
 ### 3. Recompute Metrics and Figures
-.\.venv\Scripts\python.exe analyze_metrics.py
-.\.venv\Scripts\python.exe create_graphs.py
+.venv\Scripts\python.exe analyze_metrics.py
 
+---
+
+.venv\Scripts\python.exe create_graphs.py
