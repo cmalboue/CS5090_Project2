@@ -1,0 +1,14 @@
+[
+  {
+    "model": "qwen2.5-coder-7b",
+    "n_evaluated": 100,
+    "TP": 40,
+    "FP": 34,
+    "TN": 16,
+    "FN": 10,
+    "FPR": 0.68,
+    "Recall": 0.8,
+    "Precision": 0.5405,
+    "Accuracy": 0.56
+  }
+]

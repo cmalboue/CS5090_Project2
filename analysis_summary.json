@@ -1,0 +1,272 @@
+{
+  "baselines": {
+    "always_clean_0pct_recall_0pct_fpr": {
+      "n": 100,
+      "TP": 0,
+      "FP": 0,
+      "TN": 50,
+      "FN": 50,
+      "FPR": 0.0,
+      "FPR_95CI": [
+        0.0,
+        0.0713
+      ],
+      "Recall": 0.0,
+      "Recall_95CI": [
+        0.0,
+        0.0713
+      ],
+      "Precision": 0.0,
+      "Accuracy": 0.5,
+      "F1": 0.0
+    },
+    "always_buggy_100pct_recall_100pct_fpr": {
+      "n": 100,
+      "TP": 50,
+      "FP": 50,
+      "TN": 0,
+      "FN": 0,
+      "FPR": 1.0,
+      "FPR_95CI": [
+        0.9287,
+        1.0
+      ],
+      "Recall": 1.0,
+      "Recall_95CI": [
+        0.9287,
+        1.0
+      ],
+      "Precision": 0.5,
+      "Accuracy": 0.5,
+      "F1": 0.6667
+    }
+  },
+  "runs": {
+    "llama-3.2-3b__with_docs": {
+      "n": 100,
+      "TP": 16,
+      "FP": 13,
+      "TN": 37,
+      "FN": 34,
+      "FPR": 0.26,
+      "FPR_95CI": [
+        0.1587,
+        0.3955
+      ],
+      "Recall": 0.32,
+      "Recall_95CI": [
+        0.2076,
+        0.4581
+      ],
+      "Precision": 0.5517,
+      "Accuracy": 0.53,
+      "F1": 0.4051,
+      "model": "llama-3.2-3b",
+      "condition": "with_docs",
+      "path": "outputs\\full_with_docs\\llama-3.2-3b\\metrics_summary.json"
+    },
+    "mistral-7b__with_docs": {
+      "n": 100,
+      "TP": 11,
+      "FP": 9,
+      "TN": 41,
+      "FN": 39,
+      "FPR": 0.18,
+      "FPR_95CI": [
+        0.0977,
+        0.308
+      ],
+      "Recall": 0.22,
+      "Recall_95CI": [
+        0.1275,
+        0.3524
+      ],
+      "Precision": 0.55,
+      "Accuracy": 0.52,
+      "F1": 0.3143,
+      "model": "mistral-7b",
+      "condition": "with_docs",
+      "path": "outputs\\full_with_docs\\mistral-7b\\metrics_summary.json"
+    },
+    "qwen2.5-coder-7b__with_docs": {
+      "n": 100,
+      "TP": 43,
+      "FP": 30,
+      "TN": 20,
+      "FN": 7,
+      "FPR": 0.6,
+      "FPR_95CI": [
+        0.4618,
+        0.7239
+      ],
+      "Recall": 0.86,
+      "Recall_95CI": [
+        0.7381,
+        0.9305
+      ],
+      "Precision": 0.589,
+      "Accuracy": 0.63,
+      "F1": 0.6992,
+      "model": "qwen2.5-coder-7b",
+      "condition": "with_docs",
+      "path": "outputs\\full_with_docs\\qwen2.5-coder-7b\\metrics_summary.json"
+    },
+    "llama-3.2-3b__no_docs": {
+      "n": 100,
+      "TP": 25,
+      "FP": 25,
+      "TN": 25,
+      "FN": 25,
+      "FPR": 0.5,
+      "FPR_95CI": [
+        0.3664,
+        0.6336
+      ],
+      "Recall": 0.5,
+      "Recall_95CI": [
+        0.3664,
+        0.6336
+      ],
+      "Precision": 0.5,
+      "Accuracy": 0.5,
+      "F1": 0.5,
+      "model": "llama-3.2-3b",
+      "condition": "no_docs",
+      "path": "outputs\\full_no_docs\\llama-3.2-3b\\metrics_summary.json"
+    },
+    "mistral-7b__no_docs": {
+      "n": 100,
+      "TP": 17,
+      "FP": 16,
+      "TN": 34,
+      "FN": 33,
+      "FPR": 0.32,
+      "FPR_95CI": [
+        0.2076,
+        0.4581
+      ],
+      "Recall": 0.34,
+      "Recall_95CI": [
+        0.2244,
+        0.4785
+      ],
+      "Precision": 0.5152,
+      "Accuracy": 0.51,
+      "F1": 0.4096,
+      "model": "mistral-7b",
+      "condition": "no_docs",
+      "path": "outputs\\full_no_docs\\mistral-7b\\metrics_summary.json"
+    },
+    "qwen2.5-coder-7b__no_docs": {
+      "n": 100,
+      "TP": 40,
+      "FP": 34,
+      "TN": 16,
+      "FN": 10,
+      "FPR": 0.68,
+      "FPR_95CI": [
+        0.5419,
+        0.7924
+      ],
+      "Recall": 0.8,
+      "Recall_95CI": [
+        0.6696,
+        0.8876
+      ],
+      "Precision": 0.5405,
+      "Accuracy": 0.56,
+      "F1": 0.6452,
+      "model": "qwen2.5-coder-7b",
+      "condition": "no_docs",
+      "path": "outputs\\full_no_docs\\qwen2.5-coder-7b\\metrics_summary.json"
+    }
+  },
+  "with_minus_no_docs_diffs": {
+    "llama-3.2-3b": {
+      "d_FPR": -0.24,
+      "d_Recall": -0.18,
+      "d_Precision": 0.0517,
+      "d_Accuracy": 0.03,
+      "d_F1": -0.0949,
+      "discordant_with_right_no_wrong": 14,
+      "discordant_no_right_with_wrong": 11,
+      "mcnemar_chi2": 0.16
+    },
+    "mistral-7b": {
+      "d_FPR": -0.14,
+      "d_Recall": -0.12,
+      "d_Precision": 0.0348,
+      "d_Accuracy": 0.01,
+      "d_F1": -0.0953,
+      "discordant_with_right_no_wrong": 14,
+      "discordant_no_right_with_wrong": 13,
+      "mcnemar_chi2": 0.0
+    },
+    "qwen2.5-coder-7b": {
+      "d_FPR": -0.08,
+      "d_Recall": 0.06,
+      "d_Precision": 0.0485,
+      "d_Accuracy": 0.07,
+      "d_F1": 0.054,
+      "discordant_with_right_no_wrong": 14,
+      "discordant_no_right_with_wrong": 7,
+      "mcnemar_chi2": 1.7143
+    }
+  },
+  "cross_model_diffs": {
+    "llama-3.2-3b_minus_mistral-7b__with_docs": {
+      "d_FPR": 0.08,
+      "d_Recall": 0.1,
+      "d_Precision": 0.0017,
+      "d_Accuracy": 0.01,
+      "discordant_m1_right_m2_wrong": 15,
+      "discordant_m2_right_m1_wrong": 14,
+      "mcnemar_chi2": 0.0
+    },
+    "llama-3.2-3b_minus_qwen2.5-coder-7b__with_docs": {
+      "d_FPR": -0.34,
+      "d_Recall": -0.54,
+      "d_Precision": -0.0373,
+      "d_Accuracy": -0.1,
+      "discordant_m1_right_m2_wrong": 21,
+      "discordant_m2_right_m1_wrong": 31,
+      "mcnemar_chi2": 1.5577
+    },
+    "mistral-7b_minus_qwen2.5-coder-7b__with_docs": {
+      "d_FPR": -0.42,
+      "d_Recall": -0.64,
+      "d_Precision": -0.039,
+      "d_Accuracy": -0.11,
+      "discordant_m1_right_m2_wrong": 21,
+      "discordant_m2_right_m1_wrong": 32,
+      "mcnemar_chi2": 1.8868
+    },
+    "llama-3.2-3b_minus_mistral-7b__no_docs": {
+      "d_FPR": 0.18,
+      "d_Recall": 0.16,
+      "d_Precision": -0.0152,
+      "d_Accuracy": -0.01,
+      "discordant_m1_right_m2_wrong": 17,
+      "discordant_m2_right_m1_wrong": 18,
+      "mcnemar_chi2": 0.0
+    },
+    "llama-3.2-3b_minus_qwen2.5-coder-7b__no_docs": {
+      "d_FPR": -0.18,
+      "d_Recall": -0.3,
+      "d_Precision": -0.0405,
+      "d_Accuracy": -0.06,
+      "discordant_m1_right_m2_wrong": 15,
+      "discordant_m2_right_m1_wrong": 21,
+      "mcnemar_chi2": 0.6944
+    },
+    "mistral-7b_minus_qwen2.5-coder-7b__no_docs": {
+      "d_FPR": -0.36,
+      "d_Recall": -0.46,
+      "d_Precision": -0.0253,
+      "d_Accuracy": -0.05,
+      "discordant_m1_right_m2_wrong": 18,
+      "discordant_m2_right_m1_wrong": 23,
+      "mcnemar_chi2": 0.3902
+    }
+  }
+}

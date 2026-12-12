@@ -1,0 +1,14 @@
+[
+  {
+    "model": "mistral-7b",
+    "n_evaluated": 100,
+    "TP": 11,
+    "FP": 9,
+    "TN": 41,
+    "FN": 39,
+    "FPR": 0.18,
+    "Recall": 0.22,
+    "Precision": 0.55,
+    "Accuracy": 0.52
+  }
+]

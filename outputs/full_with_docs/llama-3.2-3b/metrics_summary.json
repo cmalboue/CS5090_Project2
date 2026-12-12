@@ -1,0 +1,14 @@
+[
+  {
+    "model": "llama-3.2-3b",
+    "n_evaluated": 100,
+    "TP": 16,
+    "FP": 13,
+    "TN": 37,
+    "FN": 34,
+    "FPR": 0.26,
+    "Recall": 0.32,
+    "Precision": 0.5517,
+    "Accuracy": 0.53
+  }
+]

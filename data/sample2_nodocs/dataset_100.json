@@ -1,0 +1,26 @@
+[
+  {
+    "task_id": "HumanEval/144",
+    "ground_truth": 0,
+    "label": "clean",
+    "code": "\ndef simplify(x, n):\nx1, x2 = map(int, x.split(\"/\"))\n    n1, n2 = map(int, n.split(\"/\"))\n    return (x1 * n1) % (x2 * n2) == 0\n"
+  },
+  {
+    "task_id": "HumanEval/141",
+    "ground_truth": 0,
+    "label": "clean",
+    "code": "\ndef file_name_check(file_name):\nif len(list(filter(lambda ch: ch.isdigit(), file_name))) > 3:\n        return \"No\"\n    f_list = file_name.split(\".\")\n    if len(f_list) != 2: return \"No\"\n    if len(f_list[0]) == 0: return \"No\"\n    if not f_list[0][0].isalpha(): return \"No\"\n    if f_list[1] not in [\"txt\", \"exe\", \"dll\"]: return \"No\"\n    return \"Yes\"\n"
+  },
+  {
+    "task_id": "HumanEval/1",
+    "ground_truth": 1,
+    "label": "buggy",
+    "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    paren_string = paren_string.replace(\" \", \"\")\n    stack = []\n    result = []\n\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                stack.pop()\n                if not stack or stack[-1] != '(':\n                    stack.append(char)\n                else:\n                    stack[-1] += char\n                    result.append(stack[-1])\n                    stack = []\n            else:\n                stack = [char]\n\n    return result"
+  },
+  {
+    "task_id": "HumanEval/4",
+    "ground_truth": 1,
+    "label": "buggy",
+    "code": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    mean = sum(numbers) / len(numbers)\n    return math.sqrt(sum((x - mean) ** 2 for x in numbers) / len(numbers))"
+  }
+]
